@@ -23,14 +23,20 @@ HMG Phone Projection TBT의 차량, AVN 소프트웨어 및 내비게이션 앱�
 
 ---
 
+
 ## 2. 확인된 차량
 
-| 제조사 | 차량 | AVN | 국가 | 상태 |
-| --- | --- | --- | --- | --- |
-| Hyundai | Palisade LX2 PE (2023) | Gen5W | KOR | ✅ 개발 차량 |
-| Kia | Stinger Meister 3.3 (2023) | Gen5W S5W_M | KOR | ✅ 사용자 확인 |
+| 제조사 | 차량 | AVN | 검증 상태 |
+| --- | --- | --- | --- |
+| Hyundai | Palisade LX2 PE (2023) | Gen5W | ✅ 개발 차량 |
+| Hyundai | Palisade (2022) | Gen5W | ✅ 사용자 확인 |
+| Kia | Stinger Meister 3.3 (2023) | Gen5W S5W_M | ✅ 사용자 확인 |
+| Kia | K5 DL3 1.6T (2022) | Gen5W | 🟡 기본 동작 확인 |
+| Hyundai | Sonata DN8 HEV (2022) | Gen5W | 🟡 기본 동작 확인 |
 
-현재 2개 차종의 TBT 동작 사례가 확인되었습니다.
+현재 총 5개 차량 구성에서 TBT 동작 사례가 확인되었습니다.
+
+각 차량의 검증 범위는 서로 다르며, 특정 앱의 정상 동작이 모든 기능의 호환성을 의미하지는 않습니다.
 
 <details>
 <summary><strong>Hyundai Palisade LX2 PE (2023) — 개발 차량</strong></summary>
@@ -55,12 +61,34 @@ HMG Phone Projection TBT의 차량, AVN 소프트웨어 및 내비게이션 앱�
 - 현재 안내 및 일부 다음 안내 처리
 - 차선 안내 데이터 변환
 
-### 알려진 제한
+### 추가 검증 대상
 
-- 휴게소 단독 심볼 미해결
-- 일부 특수 시설 심볼 및 차선 표현 개선 필요
-- Android Auto 다음 안내·추천 차선 추가 검증 필요
-- 카카오내비 최신 수정 사항의 실차 확인 필요
+- Android Auto 다음 안내 및 추천 차선
+- 일부 특수 심볼
+- 카카오내비 최신 변경 사항
+
+</details>
+
+<details>
+<summary><strong>Hyundai Palisade (2022) — 사용자 확인</strong></summary>
+
+### 차량 정보
+
+| 항목 | 정보 |
+| --- | --- |
+| 연식 | 2022 (22MY) |
+| 국가 | 대한민국 (KOR) |
+| AVN | Gen5W |
+| 소프트웨어 | 미확인 |
+| 검증 구분 | 사용자 제보 |
+
+### 확인된 기능
+
+| 연결 방식 | 앱 | 결과 |
+| --- | --- | --- |
+| 유선 CarPlay | TMAP | ✅ 기본 TBT 정상 |
+
+계기판·HUD의 세부 기능과 다른 내비게이션 앱은 별도로 검증되지 않았습니다.
 
 </details>
 
@@ -92,19 +120,77 @@ HMG Phone Projection TBT의 차량, AVN 소프트웨어 및 내비게이션 앱�
 
 ### 추가 확인 사항
 
-- HMG-API 맵 직접 생성 및 검사 완료
-- `Hooks on (map checked)` 상태 확인
+- HMG-API 차량 맵 생성 및 검사 완료
+- `Hooks on (map checked)` 확인
 - `updateTBTInfo`, `updateTBTSubInfo`, `updateLaneInfo` 호출 확인
 - `libiap2session.so` 네이티브 차선 패치 적용 확인
 - Korea Projection과 함께 무선 CarPlay 동작 확인
 
-### 알려진 문제
-
 Korea Projection의 `Turn-by-turn on the cluster and HUD` 옵션은 비활성화한 상태에서 시험했습니다.
 
-Android Auto 네이티브 패치 충돌이 보고되었으며, 현재 개선 대상입니다.
+Android Auto 관련 네이티브 패치 충돌이 보고되었습니다.
 
 **관련 제보:** [GitHub Issue #2](https://github.com/ch0iiih/HMG_Phone_Projection_TBT/issues/2)
+
+</details>
+
+<details>
+<summary><strong>Kia K5 DL3 1.6T (2022) — 기본 동작 확인</strong></summary>
+
+### 차량 정보
+
+| 항목 | 정보 |
+| --- | --- |
+| 연식 | 2022 (22MY) |
+| 국가 | 대한민국 (KOR) |
+| AVN | Gen5W |
+| 소프트웨어 | `DL322.KOR.0000.V039.001.260902` |
+| TBT 버전 | 0.1.58 |
+| 검증 구분 | 사용자 제보 및 로그 확인 |
+
+### 확인된 기능
+
+| 연결 방식 | 앱 | 결과 |
+| --- | --- | --- |
+| Android Auto | NAVER 지도 | 🟡 기본 TBT 동작 |
+
+### 제보된 증상
+
+v0.1.58 환경에서 과속카메라 접근 시 기존 경로 안내가 일시적으로 직진 심볼로 변경되었다가 복귀하는 현상이 보고되었습니다.
+
+그 외 기본 TBT 동작은 정상으로 제보되었습니다.
+
+다음 안내, 추천 차선, HUD 세부 기능 등에 대한 별도 검증 결과는 없습니다.
+
+</details>
+
+<details>
+<summary><strong>Hyundai Sonata DN8 HEV (2022) — 기본 동작 확인</strong></summary>
+
+### 차량 정보
+
+| 항목 | 정보 |
+| --- | --- |
+| 연식 | 2022 |
+| 국가 | 대한민국 (KOR) |
+| AVN | Gen5W |
+| 소프트웨어 | `DN822HEV.KOR.0000.V039.001.260902` |
+| TBT 버전 | 0.1.58 |
+| 검증 구분 | 사용자 제보 및 로그 확인 |
+
+### 확인된 기능
+
+| 연결 방식 | 앱 | 결과 |
+| --- | --- | --- |
+| Android Auto | NAVER 지도 | 🟡 기본 TBT 동작 |
+
+### 제보된 증상
+
+v0.1.58 환경에서 실제 목적지까지 약 1.3km 남았으나 계기판과 HUD에 목적지 도착 안내가 표시되는 현상이 보고되었습니다.
+
+그 외 기본 TBT 동작은 정상으로 제보되었습니다.
+
+다른 내비게이션 앱과 차선·다음 안내의 세부 기능은 별도로 검증되지 않았습니다.
 
 </details>
 
