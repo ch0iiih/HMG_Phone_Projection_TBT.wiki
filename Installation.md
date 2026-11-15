@@ -136,7 +136,7 @@ AVN이 재시작된 뒤 TBT 기능을 확인합니다.
 
 Korea Projection 등 다른 Phone Projection 모드에서 계기판 TBT 기능을 제공하는 경우, 두 모드의 TBT 기능을 동시에 활성화하지 않는 것을 권장합니다.
 
-Korea Projection에서는 다음 옵션을 비활성화해 주세요.
+프로젝션 모드의 다음과 같은 옵션을 비활성화해 주세요.
 
 `Turn-by-turn on the cluster and HUD`
 
