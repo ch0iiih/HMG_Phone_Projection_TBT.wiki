@@ -1,3 +1,5 @@
+> 현재 일반 릴리즈: 1.0.0 (2026-11-17). 최신 호환성과 검증 대기 항목은 [[Compatibility]]를 확인해 주세요.
+
 
 # Logs and Issue Reporting — 로그 수집 및 문제 제보
 
