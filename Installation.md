@@ -4,7 +4,7 @@
 
 ## 요구 사항
 
-Gen5W에서 작동하는 HMG-API 1.0.2 이상, 차량에 맞는 맵, `Hooks on (map checked)`와 정상 작동하는 CarPlay 또는 Android Auto 연결이 필요합니다. 이 모드는 무선 연결 자체를 활성화하지 않습니다.
+Gen5W에서 작동하는 NEMESIS, HMG-API 1.0.2 이상, 차량에 맞는 맵, `Hooks on (map checked)`와 정상 작동하는 CarPlay 또는 Android Auto 연결이 필요합니다. 이 모드는 무선 연결 자체를 활성화하지 않습니다.
 
 ## 처음 설치하시는 경우
 
